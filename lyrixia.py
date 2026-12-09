@@ -40,6 +40,17 @@ def progress_watcher():
 # print(f"{term.width} x {term.height}")
 # print(f"Center = {term.width//2} x {term.height//2}")
 
+title = [
+["   __            _      _            "],
+["  / / _   _ _ __(_)_  _(_) __ _      "],
+[" / / | | | | '__| \\ \\/ / |/ _` |   "],
+["/ /__| |_| | |  | |>  <| | (_| |     "],
+["\\____/\\__, |_|  |_/_/\\_\\_|\\__,_|"],
+["      |___/                          "]
+]
+
+title_height = 6
+
 font_height = 5
 limiter = 8
 INITIALtext = "dikala hujan turun deras pekatnya"
@@ -61,16 +72,20 @@ def refresh_line(initx,inity,width,height):
                
 def reset_menu():
     initY = 0
+    menu_margin = (term.height-menu_height)//2
+    # Clearing
     for i in range(term.height):
             with term.location(0,initY):
                     print(" " * term.width)
                     initY+=1
-    for i in range(menu_margin):
+    for i in range(menu_margin-title_height//2):
         print(
             " " * term.width, flush=True
         )
 
-    print(" " * int((term.width-len(title))/2) + title, flush=True)
+    for i in range(title_height):
+        print(" " * (int((term.width-len(title[0][0]))/2)+2) + "".join(title[i]))
+    
     print(" " * int((term.width-len(version))/2) + version, flush=True)
     print(" ")
     print(" " * int(((term.width)-menu_width)/2) + prompt, flush=True)
@@ -83,7 +98,7 @@ def reset_menu():
             " " * term.width, flush=True
         )
     total_margin = menu_margin+menu_height+(menu_margin-4)
-    with term.location(0, total_margin):
+    with term.location(0, total_margin-3):
                     print("-" * (int(term.width)-1), flush=True)
     print(" ")
     print(" ")
@@ -210,11 +225,10 @@ get_songs()
 clear_terminal()
 
 pygame.mixer.init()
-title = "LYRIXIA"
-version = "Ver. 0.9 beta"
+version = "Ver. 1.0"
 prompt = "Founds Songs:"
 menu_width = 45
-menu_height = 5+len(songs)
+menu_height = 10+len(songs)
 menu_margin = (term.height-menu_height)//2
 while True:
     
@@ -274,13 +288,11 @@ while True:
                       stop_event.set()
                       progress_thread.join()
                       print(term.home + term.clear, end="")
-                      reset_menu()
         except:
             pygame.mixer.music.stop()
             stop_event.set()
             progress_thread.join()
             print(term.home + term.clear, end="")
-            reset_menu()
 # progressiveText = ""
 # initsplit = INITIALtext.split(' ')
 # for i in range(len(initsplit)-1):
